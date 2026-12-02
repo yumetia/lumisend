@@ -1,0 +1,32 @@
+<main class="min-h-screen flex flex-col items-center gap-6 p-8">
+  <h1 class="text-3xl font-bold">Lumisend</h1>
+
+  <form class="join w-full max-w-lg" (ngSubmit)="lookup()">
+    <input
+      class="input join-item w-full"
+      name="userId"
+      placeholder="Paste a Discord user ID"
+      [(ngModel)]="userId"
+    />
+    <button class="btn btn-primary join-item" type="submit" [disabled]="loading() || !userId">
+      Lookup
+    </button>
+  </form>
+
+  @if (loading()) {
+    <span class="loading loading-spinner"></span>
+  }
+
+  @if (error()) {
+    <div role="alert" class="alert alert-error w-full max-w-lg">{{ error() }}</div>
+  }
+
+  @if (result(); as r) {
+    <div class="card bg-base-200 w-full max-w-lg">
+      <div class="card-body">
+        <p class="text-sm opacity-70">{{ r.command }}</p>
+        <pre class="whitespace-pre-wrap break-all text-sm">{{ r.stdout }}</pre>
+      </div>
+    </div>
+  }
+</main>
